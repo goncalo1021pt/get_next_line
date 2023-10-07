@@ -6,11 +6,11 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/05 11:53:31 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/10/06 11:23:57 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/10/07 10:50:22 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line.h" 
 
 int	ft_linelen(char *str)
 {
@@ -44,7 +44,9 @@ char	*ft_strjoin(char *s1, char *s2)
 		ctd2++;
 	}
 	if (s2[ctd2] == '\n')
-		str[ctd2] = '\n';
+		str[ctd + ctd2] = '\n';
+	else
+		str[ctd + ctd2] = '\0';
 	if (s1)
 		free(s1);
 	return (str);
@@ -53,11 +55,25 @@ char	*ft_strjoin(char *s1, char *s2)
 void	buffer_clean(char *str)
 {
 	int	ctd;
+	int	ctd2;
 
 	ctd = 0;
-	while (ctd < BUFFER_SIZE)
+	ctd2 = 0;
+	while (str[ctd] != '\n' && ctd < BUFFER_SIZE)
 	{
-		str[ctd] = 0;
+		str[ctd] = '\0';
 		ctd++;
+	}
+	if (str[ctd] == '\n')
+	{
+		str[ctd] = '\0';
+		ctd++;
+		while (ctd < BUFFER_SIZE)
+		{
+			str[ctd2] = str[ctd];
+			str[ctd] = '\0';
+			ctd++;
+			ctd2++;
+		}
 	}
 }

@@ -6,7 +6,7 @@
 /*   By: gfontao- <gfontao-@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/05 11:53:31 by gfontao-          #+#    #+#             */
-/*   Updated: 2023/10/07 10:50:22 by gfontao-         ###   ########.fr       */
+/*   Updated: 2023/10/08 13:41:03 by gfontao-         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,15 @@ int	ft_linelen(char *str)
 	ctd = 0;
 	while (str && str[ctd] && str[ctd] != '\n')
 		ctd++;
+	if (str && str[ctd] == '\n')
+		ctd++;
 	return (ctd);
 }
 
 char	*ft_strjoin(char *s1, char *s2)
 {
-	size_t	ctd;
-	size_t	ctd2;
+	int		ctd;
+	int		ctd2;
 	char	*str;
 
 	ctd = 0;
@@ -44,9 +46,8 @@ char	*ft_strjoin(char *s1, char *s2)
 		ctd2++;
 	}
 	if (s2[ctd2] == '\n')
-		str[ctd + ctd2] = '\n';
-	else
-		str[ctd + ctd2] = '\0';
+		str[ctd + ctd2++] = '\n';
+	str[ctd + ctd2] = '\0';
 	if (s1)
 		free(s1);
 	return (str);
